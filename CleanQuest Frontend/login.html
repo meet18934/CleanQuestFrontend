@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login • CleanQuest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+    <style>
+      :root{
+        --bg-start:#071426;
+        --bg-mid:#0b2a3a;
+        --bg-end:#06202b;
+        --accent:#ffb703;
+        --text:#eef6ff;
+        --muted:rgba(255,255,255,0.75);
+        --card-surface: rgba(6,18,26,0.62);
+      }
+
+      html,body { height:100vh; margin:0; overflow:hidden; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-mid) 45%, var(--bg-end) 100%);
+        color: var(--text);
+        display:flex;
+        flex-direction:column;
+      }
+
+      nav.navbar { background: transparent; }
+      .navbar-brand { display:flex; gap:.5rem; align-items:center; font-weight:600; color:var(--text); text-decoration:none; }
+      .nav-link { color: var(--muted) !important; }
+
+      main.container { flex:1; padding-top:.6rem; padding-bottom:.6rem; height: calc(100vh - 76px); overflow:hidden; }
+
+      .glass {
+        background-color: var(--card-surface);
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.04);
+        box-shadow: 0 12px 34px rgba(0,0,0,0.6);
+        backdrop-filter: blur(6px);
+      }
+      .glass .card-body { background:transparent; color:var(--text); padding:1.5rem; }
+
+      .login-title { font-size:1.4rem; font-weight:700; margin-bottom:.25rem; color:var(--text); }
+      .login-sub { color:var(--muted); margin-bottom:16px; }
+
+      .form-control:focus {
+        box-shadow: 0 0 0 0.15rem rgba(255,183,3,0.12);
+        border-color: var(--accent);
+      }
+
+      .btn-accent {
+        background: linear-gradient(90deg,var(--accent), #ff7a00);
+        border: none;
+        color: #07121a;
+      }
+
+      /* make input text a little smaller for .form-control-lg */
+      .form-control.form-control-lg {
+        font-size: 0.95rem;   /* default was larger — reduce to 0.95rem or 0.9rem */
+      }
+
+      .form-control,
+      .form-select,
+      textarea.form-control{
+        background-color: rgba(255,255,255,0.04) !important; /* dark translucent */
+        border: 1px solid rgba(255,255,255,0.08) !important;
+        color: var(--text) !important;
+      }
+
+      .form-control::placeholder {
+        font-size: 0.90rem;
+        color: rgba(255, 255, 255, 0.6) !important;  /* softer white */
+      }
+      .small-link { color:var(--muted); text-decoration: none; }
+      .small-link:hover { color:var(--text); text-decoration: underline; }
+
+      .helper-row { color:var(--muted); font-size:.92rem; }
+
+      @media (max-width:760px) {
+        main.container { overflow:auto; height: calc(100vh - 112px); padding-right:8px; }
+        .glass .card-body { padding:1rem; }
+      }
+    </style>
+  </head>
+
+  <body data-page="login">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden>
+            <rect width="48" height="48" rx="8" fill="#0b2a3a"></rect>
+            <circle cx="32" cy="18" r="5" fill="#ffb703"></circle>
+            <path d="M12 32c6-8 18-12 24-12" stroke="#ffb703" stroke-width="3" stroke-linecap="round" fill="none"></path>
+          </svg>
+          CleanQuest
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample" aria-controls="navbarsExample" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarsExample">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="report.html">Report</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-reports.html">My Reports</a></li>
+            <li class="nav-item"><a class="nav-link" href="rewards.html">Rewards</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-light btn-sm" href="login.html">Login</a>
+            <a class="btn btn-warning btn-sm" href="register.html">Register</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container d-flex align-items-center justify-content-center">
+      <div class="row w-100 justify-content-center">
+        <div class="col-md-8 col-lg-5">
+          <div class="card glass">
+            <div class="card-body">
+              <div class="text-center mb-3">
+                <div class="login-title">Welcome back</div>
+                <div class="login-sub">Sign in to manage reports and redeem rewards</div>
+              </div>
+
+              <form id="form-login" novalidate>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control form-control-lg" id="login-email" placeholder="you@example.com" required />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label d-flex justify-content-between">
+                    <span>Password</span>
+                    <a href="contact.html" class="small-link">Need help?</a>
+                  </label>
+                  <input type="password" class="form-control form-control-lg" id="login-password" placeholder="Enter your password" required />
+                </div>
+
+                <div class="d-grid gap-2 mb-3">
+                  <button class="btn btn-accent btn-lg" type="submit">Sign in</button>
+                </div>
+
+                <div class="d-flex justify-content-between helper-row">
+                  <div>
+                    <input id="remember" type="checkbox" class="form-check-input me-1" />
+                    <label for="remember" class="form-check-label small-link" style="display:inline">Remember me</label>
+                  </div>
+                  <div class="small" style="color:var(--muted)"><a href="register.html" class="small-link">Create account</a></div>
+                </div>
+              </form>
+
+              <hr style="border-color:rgba(255,255,255,0.04)" />
+
+              <div class="text-center small" style="color:var(--muted)">
+                Or sign in with
+                <div class="mt-2 d-flex gap-2 justify-content-center">
+                  <button class="btn btn-outline-light btn-sm">Google</button>
+                  <button class="btn btn-outline-light btn-sm">GitHub</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer style="border-top:1px solid rgba(255,255,255,0.03); padding:14px 0; color:var(--muted);">
+      <div class="container d-flex justify-content-between align-items-center flex-wrap">
+        <div><strong>CleanQuest</strong> — helping citizens keep their city clean</div>
+        <div class="small"><a href="privacy.html" style="color:var(--muted); text-decoration:none">Privacy</a></div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <!-- <script src="assets/js/app.js"></script> -->
+     <!-- <script src="assets/js/shared.js"></script>
+    <script src="assets/js/client.js"></script> -->
+
+    <script>
+      document.getElementById("form-login").addEventListener("submit", function(e) {
+        e.preventDefault(); // stop default form submission
+
+        const email = document.getElementById("login-email");
+        const password = document.getElementById("login-password");
+
+        let valid = true;
+        let messages = [];
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value.trim())) {
+          valid = false;
+          messages.push("Please enter a valid email address.");
+        }
+
+        // Password validation
+        if (password.value.trim() === "") {
+          valid = false;
+          messages.push("Password cannot be empty.");
+        }
+
+        if (!valid) {
+          alert(messages.join("\n"));
+        } else {
+          alert("Login successful!");
+          // You can redirect or send form data here
+          email.value = "";
+          password.value = "";
+        }
+      });
+    </script>
+
+
+  </body>
+</html>

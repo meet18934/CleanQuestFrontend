@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rewards • CleanQuest</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+      :root{
+        --bg-start: #071426;
+        --bg-end: #06202b;
+        --accent: #ffb703;
+        --card-surface: rgba(6,18,26,0.58);
+        --text-light: #eef6ff;
+        --muted: rgba(255,255,255,0.6);
+      }
+
+      html, body {
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        background: linear-gradient(180deg, var(--bg-start) 0%, #0b2a3a 45%, var(--bg-end) 100%);
+        color: var(--text-light);
+        display: flex;
+        flex-direction: column;
+      }
+
+      nav.navbar { background: transparent; }
+      .navbar .navbar-brand { display: flex; gap: .5rem; align-items: center; font-weight: 600; }
+      .nav-link { color: rgba(255,255,255,0.9) !important; }
+      .nav-link.active { color: var(--accent) !important; }
+
+      main.container {
+        flex: 1;
+        height: calc(100vh - 76px);
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+        overflow: hidden;
+      }
+
+      .card-surface {
+        background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.22));
+        background-color: var(--card-surface);
+        border: 1px solid rgba(255,255,255,0.04);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+        backdrop-filter: blur(6px);
+      }
+
+      .card-surface .card-body { padding: 1.2rem; background: transparent; color: var(--text-light); }
+
+      .points-large { font-size: 2rem; font-weight: 700; color: var(--accent); }
+      .points-sub { color: var(--muted); margin-top: .25rem; }
+
+      .progress .progress-bar { background: linear-gradient(90deg, var(--accent), #ff7a00); }
+
+      .reward-card { transition: transform .18s ease, box-shadow .18s ease; border-radius: 10px; }
+      .reward-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,0.5); }
+
+      .reward-img {
+        height: 120px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(233,242,255,0.06), rgba(255,255,255,0.03));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-weight: 700;
+        overflow: hidden;
+      }
+      .reward-img img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      .reward-cost {
+        font-weight: 700;
+        color: #0b3a2b;
+        background: rgba(255,255,255,0.92);
+        padding: .18rem .5rem;
+        border-radius: 999px;
+        font-size: .85rem;
+      }
+
+      .ribbon {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        background: var(--accent);
+        color: #071426;
+        padding: .22rem .55rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: .8rem;
+      }
+
+      /* scrollable rewards container */
+      #rewards-list {
+        max-height: calc(100vh - 300px);
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+
+      footer { background: transparent; border-top: 1px solid rgba(255,255,255,0.03); color: var(--muted); padding: 14px 0; }
+
+      @media (max-width: 576px) {
+        .points-large { font-size: 1.4rem; }
+        .reward-img { height: 100px; }
+        main.container { height: calc(100vh - 92px); }
+        #rewards-list { max-height: calc(100vh - 280px); }
+      }
+    </style>
+  </head>
+
+  <body data-page="rewards">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden>
+            <rect width="48" height="48" rx="8" fill="#0b2a3a"></rect>
+            <circle cx="32" cy="18" r="5" fill="#ffb703"></circle>
+            <path d="M12 32c6-8 18-12 24-12" stroke="#ffb703" stroke-width="3" stroke-linecap="round" fill="none"></path>
+          </svg>
+          CleanQuest
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample" aria-controls="navbarsExample" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarsExample">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="report.html">Report</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-reports.html">My Reports</a></li>
+            <li class="nav-item"><a class="nav-link active" href="rewards.html">Rewards</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <div class="d-flex gap-2 align-items-center">
+            <!-- <a class="btn btn-outline-light btn-sm" id="nav-login" href="login.html"> Login</a>
+            <a class="btn btn-warning btn-sm" id="nav-register" href="register.html">Register</a> -->
+            <button class="btn btn-danger btn-sm " id="nav-logout">Logout</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="row g-4 align-items-center mb-4">
+        <div class="col-lg-5">
+          <div class="card card-surface">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h2 class="h5 mb-1" style="color: aliceblue;">My Points</h2>
+                  <div class="d-flex align-items-end gap-3">
+                    <div>
+                      <div class="points-large" id="my-points">0</div>
+                      <div class="points-sub">Earn 10 points for every <strong>Resolved</strong> report.</div>
+                    </div>
+
+                    <div class="text-end ms-auto" style="min-width:120px;">
+                      <div  class="small points-sub">Progress to next reward</div>
+                      <div class="progress" style="height:10px;border-radius:10px">
+                        <div id="main-progress" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                      <div class="small mt-1 points-sub">Next: <strong id="next-pts">50 pts</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="my-3" style="border-color:rgba(255,255,255,0.03)">
+
+              <div class="d-flex gap-2 flex-wrap filters">
+                <button class="btn btn-outline-light btn-sm">All</button>
+                <button class="btn btn-outline-light btn-sm">Merch</button>
+                <button class="btn btn-outline-light btn-sm">Vouchers</button>
+                <button class="btn btn-outline-light btn-sm">Donations</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card card-surface h-100">
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="flex-grow-1">
+                  <h2 class="h4 mb-1">Redeem Rewards</h2>
+                  <p class="mb-0 points-sub">Choose a reward and redeem with your points. Rewards are limited — check back often!</p>
+                </div>
+                <div class="text-end">
+                  <a class="btn btn-outline-light btn-sm" href="#">How it works</a>
+                </div>
+              </div>
+
+              
+
+              <div id="rewards-list" class="row g-3">
+
+
+                <!-- Sticker -->
+                <div class="col-md-6">
+                  <div class="card reward-card h-100 card-surface position-relative">
+                    <div class="card-body d-flex flex-column gap-3">
+                      <div class="reward-img"><img src="img/sticker.png" alt="Sticker Pack"></div>
+                      <h3 class="h6 mb-0">Sticker Pack</h3>
+                      <p class="mb-0 points-sub small">Assorted eco-friendly stickers.</p>
+                      <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <div class="d-flex gap-2 align-items-center">
+                          <span class="reward-cost">25 pts</span>
+                        </div>
+                        <button class="btn btn-warning btn-sm">Redeem</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Donation -->
+                <div class="col-md-6">
+                  <div class="card reward-card h-100 card-surface position-relative">
+                    <div class="card-body d-flex flex-column gap-3">
+                      <div class="reward-img"><img src="img/hands.png" alt="Donation"></div>
+                      <h3 class="h6 mb-0">Donate 50% value</h3>
+                      <p class="mb-0 points-sub small">Convert points into a donation to a local cleanup project.</p>
+                      <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <div class="d-flex gap-2 align-items-center">
+                          <span class="reward-cost">50 pts</span>
+                          <small>| Supports causes</small>
+                        </div>
+                        <button class="btn btn-outline-light btn-sm">Redeem</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                
+
+                <!-- Voucher (with real image) -->
+                <!-- <div class="col-md-6">
+                  <div class="card reward-card h-100 card-surface position-relative">
+                    <div class="card-body d-flex flex-column gap-3">
+                      <div class="reward-img">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3004/3004219.png" alt="Voucher">
+                      </div>
+                      <h3 class="h6 mb-0">Cafe Voucher</h3>
+                      <p class="mb-0 small">Get a ₹200 voucher at partner cafés.</p>
+                      <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <div class="d-flex gap-2 align-items-center">
+                          <span class="reward-cost">80 pts</span>
+                        </div>
+                        <button class="btn btn-outline-light btn-sm">Redeem</button>
+                      </div>
+                    </div>
+                  </div>
+                </div> -->
+
+                <div class="col-md-6"> 
+                  <div class="card reward-card h-100 card-surface position-relative"> 
+                    <div class="card-body d-flex flex-column gap-3"> 
+                      <div class="reward-img"><img src="img/coffee.png" alt="Voucher"></div>
+                      <h3 class="h6 mb-0">Cafe Voucher</h3> 
+                      <p class="mb-0 points-sub small">Get a ₹200 voucher at partner cafés.</p> 
+                      <div class="d-flex justify-content-between align-items-center mt-auto"> 
+                        <div class="d-flex gap-2 align-items-center"> 
+                          <span class="reward-cost">75 pts</span> 
+                        </div> <button class="btn btn-outline-light btn-sm">Redeem</button> 
+                      </div> 
+                    </div> 
+                  </div> 
+                </div>
+
+                <!-- Bottle -->
+                <div class="col-md-6">
+                  <div class="card reward-card h-100 card-surface position-relative">
+                    <div class="ribbon">Popular</div>
+                    <div class="card-body d-flex flex-column gap-3">
+                      <div class="reward-img"><img src="img/bottle.png" alt="Reusable Bottle"></div>
+                      <h3 class="h6 mb-0">Branded Reusable Bottle</h3>
+                      <p class="mb-0 points-sub small">Stainless steel bottle with CleanQuest logo.</p>
+                      <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <div class="d-flex gap-2 align-items-center">
+                          <span class="reward-cost">100 pts</span>
+                          <small>| Ships free</small>
+                        </div>
+                        <button class="btn btn-outline-light btn-sm">Redeem</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+          <strong>CleanQuest</strong> — helping citizens keep their city clean
+          <!-- <div class="small" style="color:var(--muted); margin-top:4px;">Built with Bootstrap • © 2025 CleanQuest</div> -->
+        </div>
+
+        <div class="small" style="color:var(--muted);">
+          <a href="about.html" style="color:var(--muted); text-decoration:none; margin-right:10px;">About</a>
+          <a href="contact.html" style="color:var(--muted); text-decoration:none; margin-right:10px;">Contact</a>
+          <a href="privacy.html" style="color:var(--muted); text-decoration:none;">Privacy</a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <!-- <script src="assets/js/app.js"></script>     -->
+    
+    <!-- <script src="assets/js/client.js"></script>
+    <script src="assets/js/shared.js"></script> -->
+ 
+    <script>
+
+      const userPoints = 28;
+      const nextReward = 50;
+      const percent = Math.min(100, Math.round((userPoints / nextReward) * 100));
+      document.getElementById('my-points').textContent = userPoints;
+      document.getElementById('main-progress').style.width = percent + '%';
+      document.getElementById('next-pts').textContent = nextReward + ' pts';
+    </script>
+  </body>
+</html>
